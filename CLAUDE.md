@@ -169,7 +169,7 @@ the install even though its files stay.
 Not yet published — the real mod ID in
 `unity/RefillOreBoulders/Editor/RefillOreBoulders_modio.asset` is still `0`.
 When publishing, `../utils/upload.sh` uses the shared
-`CoreKeeperModUtils.CLIPublishHelper.Publish` Editor class the same way as every
+`CoreKeeperModUtils.CLIPublishHelper.PublishVerified` Editor class the same way as every
 sibling mod: the version comes from the topmost `## [x.y.z]` entry of
 `CHANGELOG.md`. The profile logo is `unity/RefillOreBoulders/Editor/logo.png` —
 a 1024×1024 transparent PNG made with the family logo pipeline (parent
