@@ -73,24 +73,25 @@ Two runtime classes, plus the shared editor helpers symlinked in from
 
 `RequiresDrillCD` is added by exactly one converter,
 `DestructibleObjectConverter`, when `DestructibleObjectAuthoring.requiresDrill`
-is set on the prefab. Of the 177 prefabs carrying `DestructibleObjectAuthoring`,
-exactly 12 set `requiresDrill: 1` — the ten ore boulder types (Copper, Tin,
-Iron, Gold, Scarlet, Octarine, Galaxite, Solarite, Pandorium, Relucite) plus
-two scene variants. Amber Boulder and Crystal Meteor Boulder are
-`DestructibleObject` too but deliberately do *not* set `requiresDrill`, so
-they never match. The query therefore already selects exactly and only ore
-boulders — a hardcoded ObjectID list would be redundant today and would
-silently miss any future ore tier that follows the same authoring pattern.
+is set on the prefab. Of the 179 prefabs carrying `DestructibleObjectAuthoring`
+on 1.3.1.3, exactly 12 set `requiresDrill: 1` — the ten ore boulder types
+(Copper, Tin, Iron, Gold, Scarlet, Octarine, Galaxite, Solarite, Pandorium,
+Relucite) plus two scene variants. Amber Boulder and Crystal Meteor Boulder are
+`DestructibleObject` too but deliberately do *not* set `requiresDrill`, so they
+never match. The query therefore already selects exactly and only ore boulders —
+a hardcoded ObjectID list would be redundant today and would silently miss any
+future ore tier that follows the same authoring pattern.
 
 ### Why `IncludeDisabledEntities` is mandatory, not defensive
 
-Core Keeper disables entities beyond `DISTANCE_FROM_PLAYER_TO_UPDATE_ENTITY` (40
-tiles) while keeping them *loaded* out to the player's `KeepAreaLoadedCD` radius
+Core Keeper's `DisableEntitiesSystem` disables entities farther than 100 tiles from
+every player's camera (109 for those without a `PhysicsVelocity`, boulders
+included) while keeping them *loaded* out to the player's `KeepAreaLoadedCD` radius
 (`KeepLoadedRadius` 300 tiles). Without
 `EntityQueryOptions.IncludeDisabledEntities` the query would only ever see the
-small fraction of boulders inside that 40-tile update radius, not the full load
-bubble — a single real run against a 19-boulder result confirmed the command
-reaches far beyond 40 tiles.
+boulders inside that radius, not the full load bubble. (Until 2026-12-29 this
+section gave the distance as 40 tiles, after the constant
+`DISTANCE_FROM_PLAYER_TO_UPDATE_ENTITY`, which is not what the game uses here.)
 
 ### Why direct `EntityManager` writes are safe here
 

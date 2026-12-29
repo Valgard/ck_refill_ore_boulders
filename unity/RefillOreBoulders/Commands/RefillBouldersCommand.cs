@@ -29,11 +29,11 @@ namespace RefillOreBoulders.Commands
 
             EntityManager entityManager = world.EntityManager;
 
-            // RequiresDrillCD selects exactly the ore boulders: of the 177 prefabs
+            // RequiresDrillCD selects exactly the ore boulders: of the 179 prefabs
             // carrying DestructibleObjectAuthoring, only the ten ore boulder types
             // set requiresDrill, which is the sole source of this component.
             // IncludeDisabledEntities is mandatory — CK disables entities beyond
-            // 40 tiles while keeping them loaded out to 300, so without it the
+            // about 100 tiles from a player's camera while keeping them loaded out to 300, so without it the
             // command would reach only a fraction of the load bubble.
             EntityQuery query = entityManager.CreateEntityQuery(
                 new EntityQueryDesc
